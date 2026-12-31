@@ -150,7 +150,7 @@
   background: #fffdf8;
   overflow: hidden;
   clip-path: var(--stc-tear);
-  transition: height 0.46s cubic-bezier(0.3, 1.04, 0.42, 1);
+  transition: height 0.46s cubic-bezier(0.3, 0.72, 0.2, 1);
 }
 
 .stc-paper-shade {
@@ -370,8 +370,8 @@
     0 0 0 1px rgba(20, 20, 20, 0.06),
     0 2px 4px rgba(20, 15, 12, 0.2);
   transition:
-    background 0.18s ease,
-    box-shadow 0.18s ease;
+    background 0.14s ease 0.07s,
+    box-shadow 0.14s ease 0.07s;
 }
 
 .stc-badge[data-selected='true'] {
@@ -389,8 +389,8 @@
   align-items: center;
   justify-content: center;
   transition:
-    opacity 0.16s ease,
-    transform 0.24s cubic-bezier(0.34, 1.5, 0.5, 1);
+    opacity 0.13s ease 0s,
+    transform 0.13s cubic-bezier(0.4, 0, 0.8, 1) 0s;
 }
 
 .stc-badge-check svg {
@@ -405,24 +405,33 @@
   display: block;
 }
 
+/* Single in, single out: the old glyph leaves fully before the new one enters. */
+.stc-badge[data-selected='true'] .stc-badge-plus {
+  opacity: 0;
+  transform: scale(0.4) rotate(-70deg);
+  transition-delay: 0s;
+}
+
 .stc-badge[data-selected='true'] .stc-badge-check {
   opacity: 1;
   transform: scale(1) rotate(0deg);
-}
-
-.stc-badge[data-selected='true'] .stc-badge-plus {
-  opacity: 0;
-  transform: scale(0.5) rotate(-45deg);
+  transition:
+    opacity 0.22s ease 0.14s,
+    transform 0.24s cubic-bezier(0.34, 1.5, 0.5, 1) 0.14s;
 }
 
 .stc-badge[data-selected='false'] .stc-badge-check {
   opacity: 0;
-  transform: scale(0.5) rotate(45deg);
+  transform: scale(0.4) rotate(70deg);
+  transition-delay: 0s;
 }
 
 .stc-badge[data-selected='false'] .stc-badge-plus {
   opacity: 1;
   transform: scale(1) rotate(0deg);
+  transition:
+    opacity 0.22s ease 0.14s,
+    transform 0.24s cubic-bezier(0.34, 1.5, 0.5, 1) 0.14s;
 }
 
 .stc-name {
@@ -607,8 +616,8 @@
   cursor: pointer;
   z-index: 12;
   transition:
-    top 0.46s cubic-bezier(0.3, 1.04, 0.42, 1),
-    height 0.46s cubic-bezier(0.3, 1.04, 0.42, 1),
+    top 0.46s cubic-bezier(0.3, 0.72, 0.2, 1),
+    height 0.46s cubic-bezier(0.3, 0.72, 0.2, 1),
     transform 0.16s cubic-bezier(0.3, 0.7, 0.4, 1);
   -webkit-tap-highlight-color: transparent;
   outline: none;
@@ -720,7 +729,7 @@
   display: block;
   pointer-events: none;
   transform-origin: 0 0;
-  transition: transform 0.44s cubic-bezier(0.3, 1.06, 0.42, 1);
+  transition: transform 0.42s cubic-bezier(0.25, 0.72, 0.25, 1);
   will-change: transform;
 }
 
@@ -743,22 +752,24 @@
 }
 
 .stc[data-phase='toReceipt'] .stc-person:not([data-flying]) .stc-person-face {
-  animation: stc-pop-out 0.2s ease both;
+  animation: stc-face-out 0.2s ease both;
 }
 
 .stc[data-phase='toSelect'] [data-layer='receipt'] .stc-row-name,
 .stc[data-phase='toSelect'] [data-layer='receipt'] .stc-row-leader,
 .stc[data-phase='toSelect'] [data-layer='receipt'] .stc-row-amount,
 .stc[data-phase='toSelect'] [data-layer='receipt'] .stc-divider-receipt {
-  animation: stc-fade-out 0.16s ease both;
+  animation: stc-fade-out 0.22s ease both;
+}
+
+.stc[data-phase='toSelect'] [data-layer='select'] .stc-name,
+.stc[data-phase='toSelect'] [data-layer='select'] .stc-youpay,
+.stc[data-phase='toSelect'] [data-layer='select'] .stc-divider-2 {
+  animation: stc-fade-in 0.3s 0.08s cubic-bezier(0.22, 0.7, 0.3, 1) both;
 }
 
 .stc[data-phase='toSelect'] .stc-person:not([data-flying]) .stc-person-face {
-  animation: stc-pop-in 0.34s 0.16s cubic-bezier(0.34, 1.4, 0.5, 1) both;
-}
-
-.stc[data-phase='toSelect'] .stc-person:not([data-flying]) .stc-badge {
-  animation: stc-pop-in 0.3s 0.24s cubic-bezier(0.34, 1.4, 0.5, 1) both;
+  animation: stc-face-in 0.3s 0.1s cubic-bezier(0.22, 0.7, 0.3, 1) both;
 }
 
 .stc[data-phase='toReceipt'] [data-layer='receipt'] .stc-row-name,
@@ -800,25 +811,29 @@
   }
 }
 
-@keyframes stc-pop-in {
+@keyframes stc-face-in {
   from {
     opacity: 0;
-    transform: scale(0.6);
+    translate: 0 5px;
+    scale: 0.9;
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    translate: 0 0;
+    scale: 1;
   }
 }
 
-@keyframes stc-pop-out {
+@keyframes stc-face-out {
   from {
     opacity: 1;
-    transform: scale(1);
+    translate: 0 0;
+    scale: 1;
   }
   to {
     opacity: 0;
-    transform: scale(0.6);
+    translate: 0 4px;
+    scale: 0.94;
   }
 }
 
