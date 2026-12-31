@@ -77,7 +77,7 @@ const ROW_PITCH = 40
 const ROW_1_TOP = 88.6
 const TEAR_BASE = 210.75 // paper height to tear start for a one-row receipt
 const SELECT_TEAR_TOP = 326.5
-const MORPH_MS = 460
+const MORPH_MS = 500
 
 const amountLabel = (cents: number) => (cents / 100).toFixed(2)
 
@@ -177,6 +177,19 @@ function PlusIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 6.5 V17.5 M6.5 12 H17.5" stroke="#1d1b1b" strokeWidth="2" strokeLinecap="round" />
     </svg>
+  )
+}
+
+function Badge({ selected, className }: { selected: boolean; className?: string }) {
+  return (
+    <span className={`stc-badge ${className ?? ''}`} data-selected={selected} aria-hidden="true">
+      <span className="stc-badge-check">
+        <CheckIcon />
+      </span>
+      <span className="stc-badge-plus">
+        <PlusIcon />
+      </span>
+    </span>
   )
 }
 
@@ -631,14 +644,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
                     >
                       <span className="stc-person-face">
                         <AvatarTile person={person} index={i} className="stc-tile-select" />
-                        <span className="stc-badge" data-selected={isSel} aria-hidden="true">
-                          <span className="stc-badge-check">
-                            <CheckIcon />
-                          </span>
-                          <span className="stc-badge-plus">
-                            <PlusIcon />
-                          </span>
-                        </span>
+                        <Badge selected={isSel} />
                       </span>
                       <span className="stc-name">{person.name}</span>
                     </button>
@@ -733,6 +739,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
                 }}
               >
                 <AvatarTile person={person} index={index} />
+                <Badge selected className="stc-fly-badge" />
               </span>
             )
           })}
