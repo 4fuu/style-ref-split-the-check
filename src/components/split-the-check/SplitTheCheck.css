@@ -707,6 +707,13 @@
 
 /* ---------- flying avatars ---------- */
 
+.stc[data-measuring] .stc-person-face,
+.stc[data-measuring] .stc-tile {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
 .stc-fly {
   position: absolute;
   z-index: 60;

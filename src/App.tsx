@@ -8,6 +8,15 @@ export default function App() {
   const ref = useRef<SplitTheCheckHandle>(null)
   const [auto, setAuto] = useState(params.get('auto') !== '0' && !params.has('noauto'))
   const [splitCount, setSplitCount] = useState(0)
+  const [scale, setScale] = useState(() => window.innerWidth / 702)
+
+  useEffect(() => {
+    if (!isReplica) return
+    const update = () => setScale(window.innerWidth / 702)
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [isReplica])
 
   useEffect(() => {
     if (!isReplica) return
@@ -18,12 +27,14 @@ export default function App() {
   if (isReplica) {
     return (
       <div className="replica">
-        <SplitTheCheck
-          ref={ref}
-          autoplay={auto}
-          onSplit={() => setSplitCount((n) => n + 1)}
-          onUserInteract={() => setAuto(false)}
-        />
+        <div className="replica-stage" style={{ transform: `translateY(-2.25px) scale(${scale})` }}>
+          <SplitTheCheck
+            ref={ref}
+            autoplay={auto}
+            onSplit={() => setSplitCount((n) => n + 1)}
+            onUserInteract={() => setAuto(false)}
+          />
+        </div>
       </div>
     )
   }

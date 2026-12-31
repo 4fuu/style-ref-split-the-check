@@ -11,7 +11,7 @@ Tap people to split a $200 check: their avatars settle down with a white `+` bad
 </p>
 
 <p align="center">
-  <a href="examples/media/demo.mp4"><strong>Full demo (MP4)</strong></a> · 23.3 seconds · 1404 × 1404 · <a href="examples/media/states.png">Key states</a> · <a href="examples/media/preview.png">Demo page</a>
+  <a href="examples/media/demo.mp4"><strong>Full demo (MP4)</strong></a> · 23.3 seconds · 1024 × 1024 · <a href="examples/media/states.png">Key states</a> · <a href="examples/media/preview.png">Demo page</a>
 </p>
 
 A React + TypeScript component with no runtime dependencies beyond React. Everything is DOM, CSS transitions and inline SVG: the dispenser head, the zigzag receipt paper, the five hand-drawn avatars, and the odometer digits. The demo page autoplays the measured reference timeline; press anything at any time to take over.

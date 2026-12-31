@@ -273,18 +273,20 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
     const paper = paperRef.current
     const root = rootRef.current
     if (!paper || !root) return map
+    // Suspend entrance/press transforms for one synchronous measurement so slots are read as
+    // their plain layout boxes. The attribute is removed before the browser paints.
+    root.dataset.measuring = 'true'
     const p = paper.getBoundingClientRect()
-    root
-      .querySelectorAll<HTMLElement>(`[data-layer="${layer}"] [data-slot]`)
-      .forEach((el) => {
-        const r = el.getBoundingClientRect()
-        map.set(el.dataset.slot!, {
-          x: r.left - p.left,
-          y: r.top - p.top,
-          w: r.width,
-          h: r.height,
-        })
+    root.querySelectorAll<HTMLElement>(`[data-layer="${layer}"] [data-slot]`).forEach((el) => {
+      const r = el.getBoundingClientRect()
+      map.set(el.dataset.slot!, {
+        x: r.left - p.left,
+        y: r.top - p.top,
+        w: r.width,
+        h: r.height,
       })
+    })
+    delete root.dataset.measuring
     return map
   }, [])
 

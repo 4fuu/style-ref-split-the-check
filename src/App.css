@@ -110,7 +110,7 @@
   background: #eeedef;
 }
 
-.replica .stc {
-  transform: scale(calc(100vw / 702));
+.replica-stage {
+  flex: none;
   transform-origin: center center;
 }
