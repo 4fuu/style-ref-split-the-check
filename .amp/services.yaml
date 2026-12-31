@@ -1,0 +1,6 @@
+services:
+  demo:
+    command: npm run dev -- --host 0.0.0.0 --port $PORT
+    portal:
+      title: Split the Check
+      description: 小票打印机分账：点头像选分摊的人，金额滚动，按下 Split bill 打印分账小票
