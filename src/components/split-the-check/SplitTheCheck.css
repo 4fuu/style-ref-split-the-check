@@ -733,6 +733,22 @@
   will-change: transform;
 }
 
+.stc[data-phase='toSelect'] .stc-fly {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.stc-fly-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform 0.32s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+.stc-fly[data-selected='false'] .stc-fly-face {
+  transform: translateY(7.1%) scale(0.965);
+}
+
 /* The check badge rides on the flying tile: leaves as the tile shrinks into a receipt row,
    and attaches while the tile grows back into its selection slot. */
 .stc-fly-badge {

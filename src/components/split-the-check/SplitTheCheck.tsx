@@ -303,8 +303,29 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
     return map
   }, [])
 
+  const captureCurrent = useCallback(
+    (fallbackLayer: 'select' | 'receipt'): Map<string, Rect> => {
+      const map = measure(fallbackLayer)
+      const paper = paperRef.current
+      const root = rootRef.current
+      if (!paper || !root) return map
+      const p = paper.getBoundingClientRect()
+      root.querySelectorAll<HTMLElement>('.stc-fly').forEach((el) => {
+        const id = el.dataset.flyId
+        if (!id) return
+        const r = el.getBoundingClientRect()
+        map.set(id, { x: r.left - p.left, y: r.top - p.top, w: r.width, h: r.height })
+      })
+      return map
+    },
+    [measure],
+  )
+
   const startMorph = useCallback((nextMode: Mode, from: Map<string, Rect>) => {
     fromRef.current = from
+    // Drop the previous flight before switching phase so a fresh flying layer can mount at the
+    // captured mid-air rects; the layout effect below then measures targets and relaunches it.
+    setFlies([])
     setMode(nextMode)
     setPhase(nextMode === 'receipt' ? 'toReceipt' : 'toSelect')
     const epoch = ++epochRef.current
@@ -339,7 +360,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
 
   const toggle = useCallback(
     (id: string) => {
-      if (mode !== 'select' || phase !== 'idle') return
+      if (mode !== 'select') return
       setSelected((prev) => {
         const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev.filter((x) => x !== id), id]
         // keep the canonical people order
@@ -348,14 +369,14 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
         return ordered
       })
     },
-    [mode, phase, people, totalCents, emitChange],
+    [mode, people, totalCents, emitChange],
   )
 
   const startEditing = useCallback(() => {
-    if (mode !== 'select' || phase !== 'idle') return
+    if (mode !== 'select') return
     setDraft(amountLabel(totalCents))
     setEditing(true)
-  }, [mode, phase, totalCents])
+  }, [mode, totalCents])
 
   const finishEditing = useCallback(() => {
     setEditing(false)
@@ -407,18 +428,18 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
   }
 
   const goReceipt = useCallback(() => {
-    if (mode !== 'select' || phase !== 'idle' || selectedPeople.length < 2) return
-    const from = measure('select')
+    if (mode !== 'select' || selectedPeople.length < 2) return
+    const from = captureCurrent('select')
     startMorph('receipt', from)
     onSplit?.({ totalCents, shares })
-  }, [mode, phase, selectedPeople.length, measure, startMorph, onSplit, totalCents, shares])
+  }, [mode, selectedPeople.length, captureCurrent, startMorph, onSplit, totalCents, shares])
 
   const goSelect = useCallback(() => {
-    if (mode !== 'receipt' || phase !== 'idle') return
-    const from = measure('receipt')
+    if (mode !== 'receipt') return
+    const from = captureCurrent('receipt')
     startMorph('select', from)
     onEditSplit?.()
-  }, [mode, phase, measure, startMorph, onEditSplit])
+  }, [mode, captureCurrent, startMorph, onEditSplit])
 
   const showSelect = mode === 'select' || phase === 'toSelect'
   const showReceipt = mode === 'receipt' || phase === 'toReceipt'
@@ -638,7 +659,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
                         notifyUser()
                         toggle(person.id)
                       }}
-                      tabIndex={mode === 'select' && phase === 'idle' ? 0 : -1}
+                      tabIndex={mode === 'select' ? 0 : -1}
                       aria-pressed={isSel}
                       aria-label={`${person.name}${isSel ? ', included' : ', excluded'}`}
                     >
@@ -700,7 +721,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
               height: buttonHeight,
               opacity: mode === 'select' && !canSplit ? 1 : undefined,
             }}
-            disabled={mode === 'select' && phase === 'idle' && !canSplit}
+            disabled={mode === 'select' && !canSplit}
             data-disabled={mode === 'select' && !canSplit}
             onPointerDown={() => setPressing(true)}
             onPointerUp={() => setPressing(false)}
@@ -726,10 +747,13 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
             const scale = f.to.w / f.from.w
             const dx = f.to.x - f.from.x
             const dy = f.to.y - f.from.y
+            const isSel = selected.includes(f.id)
             return (
               <span
                 key={`${f.id}-${phase}`}
                 className="stc-fly"
+                data-fly-id={f.id}
+                data-selected={isSel}
                 style={{
                   left: f.from.x,
                   top: f.from.y,
@@ -737,9 +761,19 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
                   height: f.from.h,
                   transform: f.moved ? `translate(${dx}px, ${dy}px) scale(${scale})` : 'none',
                 }}
+                onClick={
+                  phase === 'toSelect'
+                    ? () => {
+                        notifyUser()
+                        toggle(f.id)
+                      }
+                    : undefined
+                }
               >
-                <AvatarTile person={person} index={index} />
-                <Badge selected className="stc-fly-badge" />
+                <span className="stc-fly-face">
+                  <AvatarTile person={person} index={index} />
+                  <Badge selected={isSel} className="stc-fly-badge" />
+                </span>
               </span>
             )
           })}
