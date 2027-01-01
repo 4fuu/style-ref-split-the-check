@@ -52,33 +52,32 @@
     180deg,
     #ff9a5a 0%,
     #fe8a45 3%,
-    #fe8640 8%,
+    #fe8640 14%,
     #fe7e3a 24%,
     #fe7633 40%,
     #fd6c2a 60%,
-    #f36325 68%,
-    #e95a20 80%,
-    #e4541b 91%,
-    #c54818 100%
+    #fd6928 66%,
+    #f65e21 80%,
+    #eb541b 91%,
+    #c14213 100%
   );
   box-shadow:
-    0 16px 22px -4px rgba(105, 55, 25, 0.22),
-    0 6px 10px rgba(90, 45, 20, 0.12),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
-    inset 1.5px 0 0 rgba(255, 255, 255, 0.14),
-    inset -1.5px 0 0 rgba(255, 255, 255, 0.08),
-    inset 0 -2px 3px rgba(110, 30, 0, 0.22);
+    0 3px 0 #a33915,
+    0 6px 9px rgba(30, 29, 32, 0.16),
+    0 18px 18px -9px rgba(30, 29, 32, 0.12),
+    inset 0 2px 3px -1px rgba(255, 255, 255, 0.55),
+    inset 0 -0.5px 0 rgba(255, 189, 126, 0.22),
+    inset 0 -2px 3px rgba(110, 30, 0, 0.1);
 }
 
 .stc-title {
   position: absolute;
-  left: 25px;
-  top: 23.5px;
-  font-family: 'Inter Tight', 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 22px;
+  left: 24px;
+  top: 24.5px;
+  font-weight: 600;
+  font-size: 21px;
   line-height: 23px;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.07em;
   color: #24130a;
   white-space: nowrap;
 }
@@ -86,7 +85,7 @@
 .stc-led {
   position: absolute;
   left: 290.75px;
-  top: 31.25px;
+  top: 32.5px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -108,7 +107,7 @@
 .stc-slits {
   position: absolute;
   right: 24px;
-  top: 26.5px;
+  top: 27.75px;
   display: flex;
   gap: 6px;
 }
@@ -119,15 +118,16 @@
   height: 16px;
   border-radius: 2px;
   background: #4b1d0b;
+  box-shadow: 0 1px 0.5px rgba(255, 216, 156, 0.8);
   opacity: 0.92;
 }
 
 .stc-slot {
   position: absolute;
   left: 16px;
-  top: 69.5px;
+  top: 71.5px;
   width: 344px;
-  height: 11.5px;
+  height: 12px;
   border-radius: 6px;
   background: linear-gradient(
     180deg,
@@ -140,32 +140,8 @@
   box-shadow:
     inset 0 1.5px 2px rgba(0, 0, 0, 0.28),
     inset 0 -1px 1px rgba(80, 50, 30, 0.28),
-    0 1px 0 rgba(255, 194, 152, 0.46);
-}
-
-/* Recessed lip shadow cast upward onto the orange shell above the slot. */
-.stc-slot::before {
-  content: '';
-  position: absolute;
-  left: 1.5px;
-  right: 1.5px;
-  top: -5.5px;
-  height: 5.5px;
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(
-    180deg,
-    rgba(58, 8, 0, 0) 0%,
-    rgba(58, 8, 0, 0.01) 9%,
-    rgba(58, 8, 0, 0.04) 18%,
-    rgba(58, 8, 0, 0.07) 27%,
-    rgba(58, 8, 0, 0.12) 36%,
-    rgba(58, 8, 0, 0.18) 45%,
-    rgba(58, 8, 0, 0.28) 55%,
-    rgba(58, 8, 0, 0.35) 64%,
-    rgba(58, 8, 0, 0.45) 82%,
-    rgba(58, 8, 0, 0.47) 100%
-  );
-  pointer-events: none;
+    0 1px 1px rgba(255, 203, 158, 0.75),
+    0 -2px 3px -0.5px rgba(58, 8, 0, 0.55);
 }
 
 /* ---------- receipt paper ---------- */
@@ -173,7 +149,7 @@
 .stc-paper-wrap {
   position: relative;
   z-index: 2;
-  margin-top: -28.5px;
+  margin-top: -27px;
   filter: drop-shadow(0 22px 22px rgba(90, 82, 82, 0.14)) drop-shadow(0 5px 6px rgba(90, 82, 82, 0.1));
 }
 

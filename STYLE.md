@@ -9,15 +9,15 @@ The [reference interaction](https://x.com/kshvbgde/status/2138198384519614711) m
 | Part | Size (design px) | Notes |
 | --- | --- | --- |
 | Stage | 702 × 702 | Flat `#EEEDEF`; the whole ticket is centred at y 348.75. |
-| Dispenser head | 376 × 104, r 27 | 3 px of highlight along the top edge; vertical gradient `#FF9A5A → #FE8640 → #FE7E3A → #FD6C2A → #E95A20 → #C54818`; drop shadow 16 px at 22% + 6 px at 12%. |
-| Slot | 344 × 11.5, r 6 | Centred at (188, 69.5) inside the head; groove gradient `#0D0300 → #2A2219` with a 1.5 px inset shadow, a 5.5 px upward shadow cast onto the orange shell above, and a 1 px warm lip light below. |
-| LED | 6 px core + 2 px dark ring | Centre (293.75, 34.25) of the head; `#FBEB8A` yellow in selection, `#BEFC6E` green on the receipt, 0.28 s crossfade. |
-| Vents | 5 × 3 × 16, gap 6, r 2 | Right 24 px, top 26.5 px of the head; `#4B1D0B`. |
-| Title | 22 px / 700, −0.06 em | Inter Tight, `#24130A`, left 25 px, ink 8 px below the head's top. |
-| Receipt paper | 324 wide | `#FFFDF8`; top edge sits 75.5 px below the head top, tucked 7.5 px inside the slot so its top is hidden in the groove; soft two-layer drop shadow. |
+| Dispenser head | 376 × 104, r 27 | Soft top highlight, `#FF9A5A → #FD6C2A → #C14213` face, 3 px `#A33915` lower rim and two neutral shadows. |
+| Slot | 344 × 12, r 6 | Centred at (188, 77.5). The rounded groove casts a soft shadow 2 px upward and catches a warm highlight 1 px below. |
+| LED | 6 px core + 2 px dark ring | Centre (293.75, 35.5) of the head; `#FBEB8A` yellow in selection, `#BEFC6E` green on the receipt, 0.28 s crossfade. |
+| Vents | 5 × 3 × 16, gap 6, r 2 | Right 24 px, top 27.75 px of the head; `#4B1D0B` with a warm lower highlight. |
+| Title | 21 px / 600, −0.07 em | Inter, `#24130A`, left 24 px, top 24.5 px. |
+| Receipt paper | 324 wide | `#FFFDF8`; top edge sits 77 px below the head top, 6.5 px above the bottom of the groove; soft two-layer drop shadow. |
 | Tear | 36 teeth, pitch 9, depth 5.5 | Downward triangles cut with `clip-path`; paper ends 5.5 px below the tear line. |
 | Top shade | 32 tall | Contact shadow from the slot lip: `rgba(28,22,16,.46) → 0` over the first 7.5 px (paper luma 147 → 251 across 16 recording px), then a faint ambient falloff peaking at 2.2% near 16 px. |
-| Total line | ink top 27.5 (103 below the head top), left 23 | Inter Tight 700, 42.3 px, −0.117 em; `$200.00` ink 141 × 38.5. Pencil 21 px, right 18. |
+| Total line | ink top 27.5 (104.5 below the head top), left 23 | Inter Tight 700, 42.3 px, −0.117 em; `$200.00` ink 141 × 38.5. Pencil 21 px, right 18. |
 | Dividers | 1 px dashed | x 23 to 303.5; dashes 4.6 on, 4.3 off, `#B4B0AA`. Divider 1 at y 90. |
 | Avatar tiles | 5 × 56, pitch 63 | Top y 111.5, row inset 8 px; wobbly radii 25–30%, shadow `0 2.5px 5px rgba(45,32,24,.16)`. |
 | Name labels | 11.7 px / 500 | Inter, centred under each tile at y 180.5. |
