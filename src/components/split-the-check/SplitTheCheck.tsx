@@ -77,6 +77,7 @@ const ROW_PITCH = 40
 const ROW_1_TOP = 88.6
 const TEAR_BASE = 210.75 // paper height to tear start for a one-row receipt
 const SELECT_TEAR_TOP = 326.5
+const SLOT_INSET = 7.5 // paper starts inside the dispenser slot
 const MORPH_MS = 500
 
 const amountLabel = (cents: number) => (cents / 100).toFixed(2)
@@ -270,9 +271,9 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
   }, [shares, selectedPeople, totalCents])
 
   const paperHeight =
-    mode === 'receipt' || phase === 'toReceipt'
+    (mode === 'receipt' || phase === 'toReceipt'
       ? TEAR_BASE + Math.max(0, selectedPeople.length - 1) * ROW_PITCH + TOOTH_DEPTH
-      : SELECT_TEAR_TOP + TOOTH_DEPTH
+      : SELECT_TEAR_TOP + TOOTH_DEPTH) + SLOT_INSET
 
   const emitChange = useCallback(
     (cents: number, sel: string[]) => {
@@ -447,14 +448,14 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
   const canSplit = selectedPeople.length >= 2
 
   const buttonTop =
-    mode === 'receipt' || phase === 'toReceipt'
+    (mode === 'receipt' || phase === 'toReceipt'
       ? 134.5 + Math.max(0, selectedPeople.length - 1) * ROW_PITCH + 16.5
-      : 262.5
+      : 262.5) + SLOT_INSET
   const buttonHeight = mode === 'receipt' || phase === 'toReceipt' ? 40 : 41.5
   const divider2Top =
-    mode === 'receipt' || phase === 'toReceipt'
+    (mode === 'receipt' || phase === 'toReceipt'
       ? 134.5 + Math.max(0, selectedPeople.length - 1) * ROW_PITCH
-      : 203.5
+      : 203.5) + SLOT_INSET
 
   const rootStyle = {
     ...style,
@@ -640,7 +641,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
             </button>
           </div>
 
-          <div className="stc-divider" style={{ top: 82 }} />
+          <div className="stc-divider" style={{ top: 82 + SLOT_INSET }} />
 
           {showSelect && (
             <div className="stc-select" data-layer="select" aria-hidden={mode !== 'select'}>
@@ -673,7 +674,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
                 })}
               </div>
 
-              <div className="stc-divider stc-divider-2" style={{ top: 203.5 }} />
+              <div className="stc-divider stc-divider-2" style={{ top: 203.5 + SLOT_INSET }} />
 
               <div className="stc-youpay">
                 <span className="stc-youpay-label">You pay</span>
@@ -687,7 +688,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
 
           {showReceipt && (
             <div className="stc-receipt" data-layer="receipt" aria-hidden={mode !== 'receipt'}>
-              <div className="stc-rows" style={{ top: ROW_1_TOP }}>
+              <div className="stc-rows" style={{ top: ROW_1_TOP + SLOT_INSET }}>
                 {shares.map(({ person, cents }) => (
                   <div className="stc-row" key={person.id} style={{ height: ROW_PITCH }}>
                     <span className="stc-row-avatar" data-flying={flyingIds.has(person.id) || undefined}>
