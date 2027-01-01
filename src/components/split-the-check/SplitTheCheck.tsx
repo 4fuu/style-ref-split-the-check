@@ -760,6 +760,7 @@ export const SplitTheCheck = forwardRef<SplitTheCheckHandle, SplitTheCheckProps>
                   width: f.from.w,
                   height: f.from.h,
                   transform: f.moved ? `translate(${dx}px, ${dy}px) scale(${scale})` : 'none',
+                  ['--stc-fly-k' as string]: f.from.w / 56,
                 }}
                 onClick={
                   phase === 'toSelect'

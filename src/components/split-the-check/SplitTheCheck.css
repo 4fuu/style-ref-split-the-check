@@ -764,6 +764,20 @@
   display: block;
 }
 
+/* Ring and shadow are sized in the flying tile's local units, so compensate for the box scale
+   (--stc-fly-k = source tile size / 56) to keep the visual ring identical to the real badge. */
+.stc-badge.stc-fly-badge[data-selected='true'] {
+  box-shadow:
+    0 0 0 calc(2.5px * var(--stc-fly-k, 1)) #ffffff,
+    0 calc(2px * var(--stc-fly-k, 1)) calc(5px * var(--stc-fly-k, 1)) rgba(20, 15, 12, 0.24);
+}
+
+.stc-badge.stc-fly-badge[data-selected='false'] {
+  box-shadow:
+    0 0 0 calc(1px * var(--stc-fly-k, 1)) rgba(20, 20, 20, 0.06),
+    0 calc(2px * var(--stc-fly-k, 1)) calc(4px * var(--stc-fly-k, 1)) rgba(20, 15, 12, 0.2);
+}
+
 .stc[data-phase='toReceipt'] .stc-fly-badge {
   animation: stc-fly-badge-out 0.4s linear both;
 }
